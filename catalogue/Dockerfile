@@ -1,4 +1,4 @@
-FROM nodejs:24.23.0
+FROM node:24.23.0
 # WORKDIR create /app and move the inside the /app
 EXPOSE 8080
 WORKDIR /app
