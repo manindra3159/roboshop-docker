@@ -3,6 +3,8 @@ services:
     image: mani315/mongodb:1.0.0 #docker build -t mongodb:1.0.0 .
     build: ./mongodb # docker file exists in the root folder ./mongodb
     container_name: mongodb # --name mongodb
+    volumes:
+    - mongodb-data:/data/db
   catalogue:
     image: mani315/catalogue:1.0.0
     build: ./catalogue
@@ -12,6 +14,8 @@ services:
   redis:
     container_name: redis
     image: redis:7.4.12
+    volumes:
+    - redis-data:/data
   user: 
     image: mani315/user:1.0.0
     build: ./user
@@ -33,6 +37,8 @@ services:
     container_name: mysql 
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
+    volumes:
+    - mysql-data:/var/lib/mysql
   shipping: 
     image: mani315/shipping:1.0.0
     build: ./shipping
@@ -50,6 +56,8 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+    volumes:
+    - rabbitmq-data:/var/lib/rabbitmq  
   payment: 
     image: payment:1.0.0
     container_name: payment
