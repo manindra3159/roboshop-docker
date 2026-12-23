@@ -45,7 +45,7 @@ services:
     depends_on:
     - mysql
   rabbitmq: 
-    image: mani315/rabbitmq:3.13
+    image: rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
