@@ -1,10 +1,10 @@
 services:
   mongodb:
-    image: mongodb:1.0.0 #docker build -t mongodb:1.0.0 .
+    image: mani315/mongodb:1.0.0 #docker build -t mongodb:1.0.0 .
     build: ./mongodb # docker file exists in the root folder ./mongodb
     container_name: mongodb # --name mongodb
   catalogue:
-    image: catalogue:1.0.0
+    image: mani315/catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
     depends_on: 
@@ -13,14 +13,14 @@ services:
     container_name: redis
     image: redis:7.4.12
   user: 
-    image: user:1.0.0
+    image: mani315/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
     - mongodb
     - redis 
   cart: 
-    image: cart:1.0.0
+    image: mani315/cart:1.0.0
     build: ./cart
     container_name: cart
     environment: 
@@ -28,13 +28,13 @@ services:
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
   mysql: 
-    image: mysql:1.0.0
+    image: mani315/mysql:1.0.0
     build: ./mysql 
     container_name: mysql 
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
   shipping: 
-    image: shipping:1.0.0
+    image: mani315/shipping:1.0.0
     build: ./shipping
     container_name: shipping
     environment: 
@@ -45,7 +45,7 @@ services:
     depends_on:
     - mysql
   rabbitmq: 
-    image: rabbitmq:3.13
+    image: mani315/rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
@@ -65,7 +65,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: mani315/frontend:1.0.0
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
@@ -76,10 +76,14 @@ services:
     - cart
     - payment
     - shipping
-    
 
 #docker network create for roboshop
 networks:
    default:
      driver: bridge 
      name: roboshop
+volumes: 
+  mongodb-data: # docker volume create mongodb-data
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
