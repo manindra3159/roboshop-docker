@@ -8,7 +8,7 @@ services:
     build: ./catalogue
     container_name: catalogue
     depends_on: 
-     -mongodb
+    - mongodb
   redis:
     container_name: redis
     image: redis:7.4.12
@@ -17,8 +17,8 @@ services:
     build: ./user
     container_name: user
     depends_on:
-     - mongodb
-     - redis 
+    - mongodb
+    - redis 
 
 #docker network create for roboshop
 networks:
